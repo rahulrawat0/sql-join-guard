@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sql-join-guard"
+version = "1.0.0"
+description = "Catch SQL JOIN mistakes that silently change results: LEFT JOIN cancelled by WHERE, missing ON, cartesian products. Offline CLI, no database needed."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Rahul Rawat" }]
+keywords = ["sql", "join", "linter", "cli", "database", "debugging", "offline"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Topic :: Database",
+    "Topic :: Software Development :: Quality Assurance",
+]
+
+[project.scripts]
+sql-join-guard = "sql_join_guard.cli:main"
+sjg = "sql_join_guard.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
